@@ -1,0 +1,5 @@
+For many folks who have had run-ins with the criminal justice system, punishment doesn't end with the end of their sentence. Well past the period of incarceration, a criminal conviction can follow a person around for the rest of their life, preventing them from accessing housing, employment, and services which might otherwise help them integrate back into society. 
+
+The goal of this project will be to democratize the expungement process by making it available to all Oregonians, regardless of their ability to pay. It further seeks to provide these services in the communities that need them the most. 
+
+To accomplish this, Code for PDX engineers are creating analytical software to help expungement providers at the Public Defender's office quickly determine which items on an applicant's record are eligible for expungement.
