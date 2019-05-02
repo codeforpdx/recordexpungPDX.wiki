@@ -1,8 +1,8 @@
-# Code Style & Conventions
+## Code Style & Conventions
 
 We follow the [Airbnb React/JSX Style Guide](https://github.com/airbnb/javascript/tree/master/react) for all code. Style issues not addressed in the Guide should be decided amongst the team and documented here.
 
-## Conventions Not Discussed in the [Airbnb Guide](https://github.com/airbnb/javascript/tree/master/react)
+### Conventions Not Discussed in the [Airbnb Guide](https://github.com/airbnb/javascript/tree/master/react)
 
 - Use two spaces for indentation. There should be no tab characters in our files.
 - Leave one trailing newline at the end of the file. If you don't do this, Github will point it out in diffs, and we want to avoid that, since it's just clutter.
