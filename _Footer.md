@@ -4,4 +4,5 @@
 * [Frontend click-through prototype](http://dev.huntermarcks.net) and [design system](http://dev.huntermarcks.net/design-system)
 * [Examples of potential search results](https://marvelapp.com/1d52fch6/screen/53581573)
 * [Expungement rules flowchart](https://www.draw.io/#G1aLwddaCPTUMazWIat-U6nMyWf0Qdgvfe)
+* [Docker App deployment and usage](https://github.com/codeforpdx/recordexpungPDX/blob/master/doc/docker.md)
 * [Data collection and reporting](https://docs.google.com/document/d/1_X6RLU9K9_QmPGaheVXu0ZEXPTVCCbSLU-_WEhF7AZo/edit#heading=h.j5wg95sanplr)
