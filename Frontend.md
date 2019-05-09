@@ -11,3 +11,10 @@ We follow the [Airbnb React/JSX Style Guide](https://github.com/airbnb/javascrip
 - When creating PRs, please create them in this repo, and not in your own fork of this repo. Doing so makes it much easier for us to check out your work on our own machines. It's the difference between just checking out a branch and having to clone an entirely new fork of the repo.
 
 If you have concerns or questions about any of the above please talk to @maxkwallace.
+
+## Generators
+
+create-react-app doesn't include command-line generator tools to e.g. speed up creating new Components. I found two projects that address this need:
+
+- https://github.com/diegohaz/generact
+- https://www.npmjs.com/package/generate-react-component
