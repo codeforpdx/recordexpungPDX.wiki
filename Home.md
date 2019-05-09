@@ -14,4 +14,4 @@ For the first phase we will build an application that scrapes criminal record da
 
 In the future we want to make the expungement analysis public. We would also like to look at the possibility of streamlining requests for expungement.
 
-The backend is being built with Python and the frontend is still in flux.
+The backend is being built with Python and the frontend is in React.
