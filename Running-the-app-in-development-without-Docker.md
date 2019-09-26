@@ -97,3 +97,49 @@ record_expunge=# \dt
  public | users        | table | postgres
 (6 rows)
 ```
+
+Next, we need to create a user in the database, so you can login when you use the app. Here's how to create a user with email "f@f.com" and password "passwordpa". 
+
+```
+SELECT * FROM users_create('f@f.com', 'pbkdf2:sha256:150000$ezuRDjMP$93de2676d6e7d908edaa7faf557f420759265dead3e63f073188ff5b139c4a96', 'First Last', 'group name goes here', true);
+```
+
+(See config/postgres/initdb/scripts/initial_credentials.dev.sql)
+
+At this point, you should be able to run `npm start` in `/recordexpungPDX/src/frontend` and `flask run` in and see this:
+
+```
+(env) recordexpungPDX/src/backend/expungeservice$ flask run
+ * Serving Flask app "expungeservice:create_app('development')"
+ * Environment: production
+   WARNING: This is a development server. Do not use it in a production deployment.
+   Use a production WSGI server instead.
+ * Debug mode: off
+2019-09-25 20:24:35,001 - recordexpunge - DEBUG - Flask app created! (app.py:33)
+ * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+2019-09-25 20:24:56,570 - recordexpunge - ERROR - Exception on /api/auth_token [POST] (app.py:1891)
+Traceback (most recent call last):
+
+...
+
+File "/home/mkw/Documents/repos/re-pdx/recordexpungPDX/src/backend/expungeservice/database/user.py", line 32, in identify_by_email
+    ;""", {"email": email})
+  File "/home/mkw/Documents/repos/re-pdx/recordexpungPDX/env/lib/python3.6/site-packages/psycopg2/extras.py", line 319, in execute
+    return super(NamedTupleCursor, self).execute(query, vars)
+psycopg2.errors.InsufficientPrivilege: permission denied for relation users
+
+127.0.0.1 - - [25/Sep/2019 20:24:56] "POST /api/auth_token HTTP/1.1" 500 -
+```
+
+By default, the doesn't have permission to access the tables. Here's how to fix that:
+
+```
+record_expunge=# GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO expungeservice;
+GRANT
+record_expunge=# GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO expungeservice;
+GRANT
+record_expunge=# GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO expungeservice;
+GRANT
+```
+
+At this point, I was able to login.
