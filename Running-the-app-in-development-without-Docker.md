@@ -4,43 +4,44 @@ Note that I'm running Ubuntu, if you're using a different OS, the steps may be d
 
 ## How to get the backend started outside of Docker
 
-First, `cd` to 
+First, follow the [normal install instructions](https://github.com/codeforpdx/recordexpungPDX/blob/master/README.md) if you haven't already done so. In particular, you'll need to have a [pip virtual environment](https://packaging.python.org/guides/installing-using-pip-and-virtual-environments/) set up to use python libraries without having to use the system python. You should have Postgres installed as well, which is covered in the README, and `pipenv install` in the root directory should succeed.
 
-(env) recordexpungPDX/src/backend/expungeservice$ flask run
+Once you've completed these steps and you're in your virtual environment, `cd` so your terminal looks like:
 
-[Check if Postgres is installed](https://stackoverflow.com/a/15824014/1067145). If it's not, install it.
+```
+(env) recordexpungPDX/src/backend/expungeservice$
+```
 
-but need to get postgres working
+I don't know precisely what the difference is between running Flask in the expungeservice directory versus the root directory. But I got it working with this directory, so that's what I'll use here. In theory, they should be the same, but I wanted to limit the amount of variables possibly introduced by having the production, deployment, and Docker-specific files present in the root directory.
 
-1. install it
-2. see this error:
+Next, attempt to run the server with `flask run`. I saw this error:
 
+```
 psycopg2.OperationalError: FATAL:  password authentication failed for user "postgres"
 FATAL:  password authentication failed for user "postgres"
+```
 
+When booting, the app is attempting to log in to your local Postgres DB server with the "postgres" user based on the config in `.env` in the project root.
 
+To fix this, we need to create a new user in the local Postgres DB server and edit the `.env` file so the credentials match. Trying to login as the "postgres" user in development isn't a good approach but the explanation is a bit too long to get into here.
 
+Here's what I did next:
 
+```
 (env) mkw@M4600:~/Documents/repos/re-pdx/recordexpungPDX/src/backend/expungeservice$ sudo -u postgres psql
 psql (10.10 (Ubuntu 10.10-0ubuntu0.18.04.1))
 Type "help" for help.
 
-postgres=# \u
-Invalid command \u. Try \? for help.
-postgres=#
 postgres=# \du
                                    List of roles
  Role name |                         Attributes                         | Member of
 -----------+------------------------------------------------------------+-----------
  postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+```
 
+Here's the list of current users. We want to add a new user (don't forget the semicolon at the end! I always do):
 
-
-
-(env) mkw@M4600:~/Documents/repos/re-pdx/recordexpungPDX/src/backend/expungeservice$ sudo -u postgres psql
-psql (10.10 (Ubuntu 10.10-0ubuntu0.18.04.1))
-Type "help" for help.
-
+```
 postgres=# create user expungeservice with CREATEDB password 'password';
 CREATE ROLE
 postgres=# \du
@@ -49,34 +50,50 @@ postgres=# \du
 ----------------+------------------------------------------------------------+-----------
  expungeservice | Create DB                                                  | {}
  postgres       | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+```
 
-postgres=#
+Next, try `flask run` again. I saw this error:
 
-
-
-sudo -u postgres psql
-\du # list existing users
-
-create user expungeservice with CREATEDB password 'password'
-
-
-
-next see this error:
-
-
+```
   File "/home/mkw/Documents/repos/re-pdx/recordexpungPDX/env/lib/python3.6/site-packages/psycopg2/__init__.py", line 126, in connect
     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
 psycopg2.OperationalError: FATAL:  database "record_expunge" does not exist
+```
 
+So now we need to create the record_expunge database:
 
-
-mkw@M4600:~/Documents/repos/re-pdx/recordexpungPDX$ sudo -u postgres psql
+```
+you@comp:$ sudo -u postgres psql
 psql (10.10 (Ubuntu 10.10-0ubuntu0.18.04.1))
 Type "help" for help.
 
 postgres=# create database record_expunge;
 CREATE DATABASE
+```
 
+When you're done, don't exit Postgres; there's more to do here. The app expects certain tables and functions to be defined in the database:
 
+```
+postgres=# \c record_expunge
+You are now connected to database "record_expunge" as user "postgres".
+```
 
-paste in recordexpungPDX/config/postgres/initdb/scripts/create-tables-and-functions.sql
+You can list the current tables with `\dt`. There should be no tables.
+
+Next, copy `recordexpungPDX/config/postgres/initdb/scripts/create-tables.sql` into your Postgres terminal, hit enter, and make sure it executes. Do the same with `recordexpungPDX/config/postgres/initdb/scripts/create-functions.sql`.
+
+When you're done, things should look like:
+
+```
+record_expunge=# \dt
+            List of relations
+ Schema |     Name     | Type  |  Owner   
+--------+--------------+-------+----------
+ public | analyses     | table | postgres
+ public | auth         | table | postgres
+ public | clients      | table | postgres
+ public | result_codes | table | postgres
+ public | rules        | table | postgres
+ public | users        | table | postgres
+(6 rows)
+```
