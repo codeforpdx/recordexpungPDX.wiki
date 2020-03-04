@@ -6,7 +6,7 @@ The State of Oregon provides a way for people to remove a limited set of items f
 
 The goal of this project will be to democratize the expungement process by making it available to all Oregonians, regardless of their ability to pay. It further seeks to provide these services in the communities that need them the most.
 
-To accomplish this, Code for PDX is creating analytical software to help expungement providers at the [Metropolitan Public Defender's](https://www.mpdlaw.com) office quickly determine which items on an applicant's record are eligible for expungement.
+To accomplish this, Code for PDX is working together with [Qiu-Qiu Law](https://www.qiu-qiulaw.com/) to create analytical software that will quickly determine which items on an applicant's record are eligible for expungement.
 
 [recordsponge.com](https://recordsponge.com)
 
