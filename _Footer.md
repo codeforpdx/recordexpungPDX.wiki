@@ -1,5 +1,5 @@
 ## Resources
-* [Frontend click-through prototype](http://dev.huntermarcks.net) and [design system](http://dev.huntermarcks.net/design-system)
+* [Design system](http://dev.huntermarcks.net/design-system) UI design guidelines and a living pattern library of frequently used components to help create effective and consistent interactions.
 * [Examples of potential search results](https://marvelapp.com/1d52fch6/screen/53581573)
 * [Expungement rules flowchart](https://www.draw.io/#G1aLwddaCPTUMazWIat-U6nMyWf0Qdgvfe) - Note: this flowchart is outdated and has errors. Updated documentation is forthcoming; for now the most accurate reference is the Oregon statute: https://www.oregonlaws.org/ors/137.225
 * [QA testing plan](https://docs.google.com/document/d/18F-xLiz14MYRtZuVAUQ4jlYJ-c2n2K9kX9Fn1TqC86A/edit) - Note: this document is very much a work-in-progress
